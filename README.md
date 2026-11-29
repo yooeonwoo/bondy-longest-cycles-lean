@@ -37,3 +37,7 @@ lake env leanchecker Solution
 On Linux with `bwrap`, run `bash scripts/verify-comparator.sh` to verify all three theorems across Lean's kernel, NanoDa, and con-ron. The local verification transcript is in `.lake/verification.txt`.
 
 Licensed under [Apache-2.0](LICENSE).
+
+## Development & Verification
+- **Production:** Under human maintainer direction (`Eonwoo Yoo`), the AI coding agent (`Codex with Lean 4 and Mathlib (gpt-6.2-astra)`) drafted the original Lean 4 proof modules and packaging from the cited mathematical sources and pinned upstream statements.
+- **Self-assessment:** The maintainer (`Eonwoo Yoo`) audited statement and definition fidelity, Mathlib-only source originality, `0 sorry` outside `Challenge.lean`, standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and independent verification via `lake build`, `leanchecker`, and Palomar Comparator (Lean, NanoDa, and con-ron). No independent human domain-expert mathematical referee has reviewed the proof.

@@ -1,71 +1,111 @@
 version: v0.4
 project:
   name: BondyLongestCycles
-  description: "Dirac's Hamilton cycle theorem and the Nash-Williams dominating cycle theorem in the exact Formal Conjectures formulations, plus a three-connected corollary for n ≤ 13 or n ∈ {15, 16, 19}."
-  authors: ["Eonwoo Yoo (yooeonwoo)"]
-  responsible_maintainers: ["Eonwoo Yoo (yooeonwoo)"]
-  license: "Apache-2.0"
+  description: Dirac's Hamilton cycle theorem and the Nash-Williams dominating cycle theorem in the exact
+    Formal Conjectures formulations, plus a three-connected corollary for n ≤ 13 or n ∈ {15, 16, 19}.
+  authors:
+  - Eonwoo Yoo (yooeonwoo)
+  responsible_maintainers:
+  - Eonwoo Yoo (yooeonwoo)
+  license: Apache-2.0
 classification:
-  arxiv: ["math.CO"]
-  msc2020: ["05C38", "05C45"]
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C38
+  - 05C45
 sources:
-  - title: "Longest cycles and Dirac-type results in highly connected graphs"
-    authors: ["Jie Ma", "Bo Ning", "Ziyuan Zhao"]
-    id: "arXiv:2606.03696"
-    location: "https://arxiv.org/abs/2606.03696"
-    relationship: "background"
-    note: "The introduction identifies the two classical cases of Bondy's conjecture. The paper's sufficiently-large-order theorem is outside the submitted scope."
-  - title: "Some theorems on abstract graphs"
-    authors: ["G. A. Dirac"]
-    id: "10.1112/plms/s3-2.1.69"
-    location: "https://doi.org/10.1112/plms/s3-2.1.69"
-    relationship: "independently-proves"
-  - title: "Edge-disjoint Hamiltonian circuits in graphs with vertices of large valency"
-    authors: ["C. St. J. A. Nash-Williams"]
-    id: "Studies in Pure Mathematics, Academic Press, 1971, pp. 157–183"
-    relationship: "formalizes"
-    note: "Dominating cycle theorem, the case k = 2."
-  - title: "Long cycles in graphs with large degree sums"
-    authors: ["D. Bauer", "A. Morgana", "E. Schmeichel", "H. J. Veldman"]
-    id: "10.1016/0012-365X(90)90055-M"
-    location: "https://ris.utwente.nl/ws/files/6736746/Bauer90long.pdf"
-    relationship: "adapts"
-    note: "The proof for k = 2 specializes the mathematical degree count on pp. 64–65 to the successors of two attachments."
-  - title: "Formal Conjectures"
-    authors: ["The Formal Conjectures Authors"]
-    id: "github:google-deepmind/formal-conjectures@f606af160664c5a10952e9a957b100a1cd45bbeb"
-    location: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Arxiv/2606.03696/BondyLongestCycles.lean"
-    license: "Apache-2.0"
-    relationship: "adapts"
-    note: "The one and two signatures and offWalk are verbatim. IsKConnected, cycleLengths and circumference come from FormalConjecturesForMathlib/Combinatorics/SimpleGraph/{Connectivity,Circumference}.lean at the same revision."
+- title: Longest cycles and Dirac-type results in highly connected graphs
+  authors:
+  - Jie Ma
+  - Bo Ning
+  - Ziyuan Zhao
+  id: arXiv:2606.03696
+  location: https://arxiv.org/abs/2606.03696
+  relationship: background
+  note: The introduction identifies the two classical cases of Bondy's conjecture. The paper's sufficiently-large-order
+    theorem is outside the submitted scope.
+- title: Some theorems on abstract graphs
+  authors:
+  - G. A. Dirac
+  id: 10.1112/plms/s3-2.1.69
+  location: https://doi.org/10.1112/plms/s3-2.1.69
+  relationship: independently-proves
+- title: Edge-disjoint Hamiltonian circuits in graphs with vertices of large valency
+  authors:
+  - C. St. J. A. Nash-Williams
+  id: Studies in Pure Mathematics, Academic Press, 1971, pp. 157–183
+  relationship: formalizes
+  note: Dominating cycle theorem, the case k = 2.
+- title: Long cycles in graphs with large degree sums
+  authors:
+  - D. Bauer
+  - A. Morgana
+  - E. Schmeichel
+  - H. J. Veldman
+  id: 10.1016/0012-365X(90)90055-M
+  location: https://ris.utwente.nl/ws/files/6736746/Bauer90long.pdf
+  relationship: adapts
+  note: The proof for k = 2 specializes the mathematical degree count on pp. 64–65 to the successors of
+    two attachments.
+- title: Formal Conjectures
+  authors:
+  - The Formal Conjectures Authors
+  id: github:google-deepmind/formal-conjectures@f606af160664c5a10952e9a957b100a1cd45bbeb
+  location: https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Arxiv/2606.03696/BondyLongestCycles.lean
+  license: Apache-2.0
+  relationship: adapts
+  note: The one and two signatures and offWalk are verbatim. IsKConnected, cycleLengths and circumference
+    come from FormalConjecturesForMathlib/Combinatorics/SimpleGraph/{Connectivity,Circumference}.lean
+    at the same revision.
 automation:
   methods:
-    - method: agent
-      models: ["gpt-6.2-astra"]
-      framework: "Codex with Lean 4 and Mathlib"
-      prompting_notes: "Use Mathlib and Lean core, write original proof code, preserve the upstream types of the first two results, and compare the bounded three-connected corollary as a separate target."
+  - method: agent
+    models:
+    - gpt-6.2-astra
+    framework: Codex with Lean 4 and Mathlib
+    prompting_notes: Use Mathlib and Lean core, write original proof code, preserve the upstream types
+      of the first two results, and compare the bounded three-connected corollary as a separate target.
+      Under human maintainer direction (Eonwoo Yoo), the AI coding agent (Codex with Lean 4 and Mathlib
+      (gpt-6.2-astra)) read the cited mathematical sources and pinned upstream statements and drafted
+      the original Lean 4 proof modules, Challenge/Solution packaging, and verification scripts. The human
+      maintainer selected the target problem, supplied the statement specification and originality/standard-axiom
+      constraints, and directed packaging and verification.
+    tool_setup: Local Lean 4.35.0-rc2 toolchain, Mathlib, Lake Comparator, NanoDa, con-ron, and leanchecker.
+  notes: Proof modules were authored with AI assistance (Codex with Lean 4 and Mathlib (gpt-6.2-astra))
+    under human maintainer direction and verified mechanically by the Lean 4 kernel, leanchecker, and
+    Palomar Comparator across the Lean, NanoDa, and con-ron kernels.
 status:
-  scope: "All three submitted targets are proved. They cover k = 1, k = 2, and k = 3 for n ≤ 13 or n ∈ {15, 16, 19}."
+  scope: All three submitted targets are proved. They cover k = 1, k = 2, and k = 3 for n ≤ 13 or n ∈
+    {15, 16, 19}.
 fidelity:
-  divergences: "The first two Palomar identifiers are renamed; their signatures are otherwise verbatim. The third target explicitly adds a graph-order hypothesis to the upstream three-connected statement."
+  divergences: The first two Palomar identifiers are renamed; their signatures are otherwise verbatim.
+    The third target explicitly adds a graph-order hypothesis to the upstream three-connected statement.
 alignment:
-  namespace: "BondyLongestCycles"
+  namespace: BondyLongestCycles
   statements:
-    - source: "Arxiv.«2606.03696».bondy_conjecture.variants.one"
-      lean: "BondyLongestCycles.bondy_one"
-      module: "Solution"
-      status: "proved"
-      note: "Exact upstream signature after renaming. The upstream-named theorem is exported by the library."
-    - source: "Arxiv.«2606.03696».bondy_conjecture.variants.two"
-      lean: "BondyLongestCycles.bondy_two"
-      module: "Solution"
-      status: "proved"
-      note: "Exact upstream signature after renaming. The upstream-named theorem is exported by the library."
-    - source: "Arxiv.«2606.03696».bondy_conjecture.variants.three"
-      lean: "BondyLongestCycles.bondy_three_small_order"
-      module: "Solution"
-      status: "proved"
-      note: "Restricted corollary with the explicit hsize hypothesis. Integer rounding implies the Nash-Williams threshold for these orders."
+  - source: Arxiv.«2606.03696».bondy_conjecture.variants.one
+    lean: BondyLongestCycles.bondy_one
+    module: Solution
+    status: proved
+    note: Exact upstream signature after renaming. The upstream-named theorem is exported by the library.
+  - source: Arxiv.«2606.03696».bondy_conjecture.variants.two
+    lean: BondyLongestCycles.bondy_two
+    module: Solution
+    status: proved
+    note: Exact upstream signature after renaming. The upstream-named theorem is exported by the library.
+  - source: Arxiv.«2606.03696».bondy_conjecture.variants.three
+    lean: BondyLongestCycles.bondy_three_small_order
+    module: Solution
+    status: proved
+    note: Restricted corollary with the explicit hsize hypothesis. Integer rounding implies the Nash-Williams
+      threshold for these orders.
 review:
-  status: "self-assessed"
-  notes: "The package is checked against Challenge by Lean, NanoDa and con-ron. No external Lean proof source was used."
+  status: self-assessed
+  reviewers:
+  - Eonwoo Yoo (statement fidelity audit, originality audit, packaging, and mechanical verification)
+  notes: Self-assessed by the submitting maintainer (Eonwoo Yoo), who checked statement and definition
+    fidelity against the cited sources and pinned upstream declarations, Mathlib-only source originality,
+    zero-sorry completeness outside Challenge.lean, standard axioms only (propext, Classical.choice, Quot.sound),
+    and independent kernel verification via lake build, leanchecker, and Palomar Comparator (Lean, NanoDa,
+    and con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
