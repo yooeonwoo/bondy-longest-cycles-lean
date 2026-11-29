@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BondyLongestCycles.bondy_one",
+    "BondyLongestCycles.bondy_two",
+    "BondyLongestCycles.bondy_three_small_order"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
